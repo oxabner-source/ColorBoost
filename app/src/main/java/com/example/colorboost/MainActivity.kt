@@ -79,7 +79,7 @@ class MainActivity : AppCompatActivity() {
     private fun applyColor() {
         val m = ColorMatrixBuilder.build(value("Saturación"), value("Contraste"), value("Brillo"), value("Calidez"))
         runCatching { SurfaceFlingerColor.apply(m) }
-            .onFailure { status.text = "Error: ${it.message}" }
+            .onFailure { status.text = "Error: " + android.util.Log.getStackTraceString(it).take(500) }
     }
 
     private fun updateStatus(ok: Boolean) {
